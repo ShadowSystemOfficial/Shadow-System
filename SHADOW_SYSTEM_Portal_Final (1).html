@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050608">
+<meta name="description" content="SHADOW SYSTEM — your personal fitness RPG. Train, fuel, recover and level up.">
+<title>SHADOW SYSTEM | Hunter Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050608;--panel:#101720;--line:#263344;--blue:#168bff;--purple:#762bff;--text:#f3f6fb;--muted:#929eae;--green:#42d69a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -12%,#122b49 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1b2735}
+.brand{display:flex;align-items:center;gap:12px;font:700 23px Rajdhani;letter-spacing:2px}
+.sigil{width:36px;height:36px;border:1px solid var(--blue);border-radius:10px;display:grid;place-items:center;color:#72bdff;box-shadow:0 0 20px #168bff40}
+nav{display:flex;gap:25px;color:#aeb9c8;font-size:12px;font-weight:700;letter-spacing:1px}nav a:hover{color:#8bc8ff}
+.hero{min-height:610px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:75px 0}
+.eyebrow{font:700 12px Rajdhani;letter-spacing:3px;text-transform:uppercase;color:#58aaff}
+h1{font:700 clamp(52px,8vw,92px)/.9 Rajdhani;letter-spacing:-2px;margin:17px 0}
+h1 span{display:block;color:#83c5ff;text-shadow:0 0 35px #168bff55}
+.lead{color:#aab6c5;line-height:1.8;font-size:15px;max-width:570px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:10px;font-size:12px;font-weight:800;letter-spacing:1.2px;border:1px solid #2879c2;background:linear-gradient(110deg,#116ac0,#2851a8);box-shadow:0 0 26px #168bff35;transition:.2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.btn.secondary{background:#111923;border-color:#35465a;box-shadow:none;color:#c9d7e8}
+.note{font-size:10px;color:#748397;margin-top:14px;letter-spacing:.6px}
+.system-card{border:1px solid #2b4058;border-radius:20px;background:linear-gradient(145deg,#111d2b,#0a0f17);padding:24px;box-shadow:0 20px 70px #0008;position:relative;overflow:hidden}
+.system-card:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #168bff25;border-radius:50%;right:-110px;top:-120px;box-shadow:0 0 0 30px #168bff08,0 0 0 60px #168bff05}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.rank{font:700 28px Rajdhani;color:#9ed2ff}.status{font-size:9px;color:var(--green);letter-spacing:1.5px;border:1px solid #23694d;padding:7px 9px;border-radius:20px}
+.level-row{display:flex;align-items:center;gap:15px;margin:27px 0}.orb{width:66px;height:66px;border:2px solid var(--blue);border-radius:50%;display:grid;place-items:center;font:700 27px Rajdhani;box-shadow:0 0 22px #168bff35;flex:none}.xp{flex:1}.xp-label{display:flex;justify-content:space-between;color:#a5b1c0;font-size:10px;margin-bottom:8px}.bar{height:8px;border-radius:10px;background:#283443;overflow:hidden}.bar i{display:block;width:38%;height:100%;background:linear-gradient(90deg,var(--blue),var(--purple))}
+.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mini{padding:13px;background:#0b121b;border:1px solid #243346;border-radius:12px}.mini b{display:block;font:700 19px Rajdhani;margin-bottom:3px}.mini span{font-size:9px;color:#8c9bad;letter-spacing:1px}
+.section{padding:70px 0}.center{text-align:center}.section h2{font:700 clamp(30px,4vw,43px) Rajdhani;letter-spacing:1px;margin:10px 0 12px}.section-intro{color:var(--muted);font-size:13px;line-height:1.7;max-width:650px;margin:0 auto 30px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:linear-gradient(145deg,#111923,#0b1017);border:1px solid var(--line);border-radius:15px;padding:22px;min-height:180px}.feature .icon{font-size:23px}.feature h3{font:700 19px Rajdhani;margin:15px 0 7px}.feature p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.step{border-top:1px solid #2b4058;padding:17px 8px}.step b{font:700 23px Rajdhani;color:#69b7ff}.step span{display:block;color:#b8c4d2;font-size:12px;margin-top:5px}
+.final-cta{border:1px solid #29435e;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#16375a,#0d131c 70%);padding:45px 22px;text-align:center}
+footer{border-top:1px solid #1b2735;padding:25px 0;color:#718094;font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:30px;padding:65px 0}.features{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr 1fr}nav{gap:13px;font-size:10px}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}header{height:68px}.brand{font-size:18px}nav a:nth-child(2){display:none}.features{grid-template-columns:1fr}.actions .btn{width:100%}.section{padding:52px 0}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <a class="brand" href="#"><span class="sigil">S</span> SHADOW SYSTEM</a>
+ <nav><a href="#system">SYSTEM</a><a href="#features">FEATURES</a><a href="#enter">ENTER</a></nav>
+</header>
+<main>
+<section class="hero wrap" id="system">
+ <div>
+  <div class="eyebrow">Hunter interface // system online</div>
+  <h1>YOUR JOURNEY.<span>YOUR EVOLUTION.</span></h1>
+  <p class="lead">A fitness RPG built to help you build real-world consistency. Train with guided workouts, find meal ideas that fit your preferences, track hydration and recovery, and earn XP as you progress.</p>
+  <div class="actions">
+   <!-- Add your published app URL in the SHADOW_SYSTEM_APP_URL variable below. -->
+   <a class="btn" id="launch" href="https://drive.google.com/uc?export=download&id=1NRKOdygd7HakaPLP9rB933qm_Ys2GTxI" target="_blank" rel="noopener">ENTER THE SYSTEM <span>↗</span></a>
+   <a class="btn secondary" href="#features">EXPLORE FEATURES ↓</a>
+  </div>
+  <div class="note" id="linkNote">SYSTEM DESTINATION CONNECTED</div>
+ </div>
+ <aside class="system-card">
+  <div class="card-top"><div><div class="eyebrow">Current designation</div><div class="rank">E-RANK HUNTER</div></div><span class="status">● SYSTEM READY</span></div>
+  <div class="level-row"><div class="orb">01</div><div class="xp"><div class="xp-label"><span>HUNTER LEVEL</span><span>38 / 100 XP</span></div><div class="bar"><i></i></div><p style="font-size:10px;color:#8191a4;margin:8px 0 0">Every small action moves you forward.</p></div></div>
+  <div class="mini-grid">
+   <div class="mini"><b>01</b><span>TRAINING PLAN</span></div>
+   <div class="mini"><b>04</b><span>MEAL CATEGORIES</span></div>
+   <div class="mini"><b>24/7</b><span>PROGRESS LOG</span></div>
+   <div class="mini"><b>XP</b><span>LEVEL SYSTEM</span></div>
+  </div>
+ </aside>
+</section>
+
+<section class="section wrap center" id="features">
+ <div class="eyebrow">Inside the hunter interface</div>
+ <h2>BUILT AROUND YOUR PROGRESS</h2>
+ <p class="section-intro">The portal introduces the actual tools inside SHADOW SYSTEM — from personalized starting details to daily activity, nutrition and long-term progress.</p>
+ <div class="features">
+  <article class="feature"><div class="icon">⚔️</div><h3>PERSONALIZED WORKOUTS</h3><p>Generate training sessions based on experience, fitness goals, available time and equipment. Use the session timer and track completed exercises.</p></article>
+  <article class="feature"><div class="icon">🍱</div><h3>DAILY MEAL IDEAS</h3><p>Explore breakfast, lunch, dinner and snack suggestions with ingredients, preparation notes, dietary preferences and meal logging.</p></article>
+  <article class="feature"><div class="icon">💧</div><h3>HYDRATION TRACKING</h3><p>Log water through the day and view a hydration indicator with age-aware general guidance.</p></article>
+  <article class="feature"><div class="icon">📈</div><h3>PROGRESS REPORTS</h3><p>Review workout sessions, active minutes, quest completion, meal logs, hydration history and optional body measurements.</p></article>
+  <article class="feature"><div class="icon">🛡️</div><h3>RECOVERY & PROFILE</h3><p>Set up your hunter profile with fitness experience, body type, goals, dietary preferences, allergies, limitations and recovery check-ins.</p></article>
+  <article class="feature"><div class="icon">✦</div><h3>QUESTS, XP & RANKS</h3><p>Complete daily quests, earn experience, level up and unlock achievements in a game-inspired progression system.</p></article>
+ </div>
+</section>
+
+<section class="section wrap center">
+ <div class="eyebrow">Start your progression</div><h2>HOW TO BEGIN</h2>
+ <div class="how">
+  <div class="step"><b>01</b><span>Create your hunter profile</span></div>
+  <div class="step"><b>02</b><span>Choose a workout and meal ideas</span></div>
+  <div class="step"><b>03</b><span>Log activity, water and recovery</span></div>
+  <div class="step"><b>04</b><span>Complete quests and earn XP</span></div>
+ </div>
+</section>
+
+<section class="section wrap" id="enter"><div class="final-cta">
+ <div class="eyebrow">The system is waiting</div><h2>READY TO AWAKEN?</h2>
+ <p class="section-intro" style="margin-bottom:24px">Your next level starts with one action. Open SHADOW SYSTEM and begin at your own pace.</p>
+ <div class="actions" style="justify-content:center;margin-top:0">
+  <a class="btn" id="launchBottom" href="https://drive.google.com/uc?export=download&amp;id=1NRKOdygd7HakaPLP9rB933qm_Ys2GTxI" target="_blank" rel="noopener">ENTER THE SYSTEM ↗</a>
+ </div>
+ <div class="note" id="bottomNote">YOUR NEXT LEVEL IS ONE CLICK AWAY</div>
+</div></section>
+</main>
+<footer class="wrap"><span>© <span id="year"></span> SHADOW SYSTEM</span><span>TRAIN SMART. RECOVER WELL. LEVEL UP.</span></footer>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
